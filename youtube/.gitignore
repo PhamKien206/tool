@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+scratch/
+
+# Dữ liệu người dùng — chỉ giữ thư mục
+file y tuong/*
+file_yeu_cau/*
+file_thanh_qua/*
+!file y tuong/.gitkeep
+!file_yeu_cau/.gitkeep
+!file_thanh_qua/.gitkeep
+
+# Nhạc nền tự sinh bằng: python tool_ghep_giong/nhac_nen.py
+tool_ghep_giong/nhac/*.wav
