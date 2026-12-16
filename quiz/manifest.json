@@ -1,0 +1,47 @@
+{
+  "manifest_version": 3,
+  "name": "Quiz Helper AI",
+  "version": "1.0.0",
+  "description": "Đọc câu hỏi trên trang hoặc từ ảnh và hiện đáp án kèm giải thích.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": ["activeTab", "storage", "scripting"],
+  "host_permissions": [
+    "https://agentrouter.org/*",
+    "https://api.anthropic.com/*",
+    "https://api.openai.com/*",
+    "https://generativelanguage.googleapis.com/*"
+  ],
+  "optional_host_permissions": ["https://*/*", "http://*/*"],
+  "background": { "service_worker": "service-worker.js", "type": "module" },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://quizizz.com/*",
+        "https://*.quizizz.com/*",
+        "https://wayground.com/*",
+        "https://*.wayground.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "src/popup/index.html",
+    "default_title": "Quiz Helper AI",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "options_page": "src/options/index.html",
+  "commands": {
+    "solve": { "suggested_key": { "default": "Alt+Q" }, "description": "Đọc quiz hoặc chọn vùng để giải" },
+    "toggle": { "suggested_key": { "default": "Alt+X" }, "description": "Bật/tắt extension" }
+  }
+}

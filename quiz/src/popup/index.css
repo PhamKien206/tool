@@ -1,0 +1,69 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --qh-bg: #f6f6fb;
+  --qh-card: #ffffff;
+  --qh-border: #e3e3ee;
+  --qh-fg: #14141f;
+  --qh-muted: #6b6b80;
+}
+
+:root.dark {
+  --qh-bg: #0f0f1a;
+  --qh-card: #1a1a2e;
+  --qh-border: #2a2a40;
+  --qh-fg: #f4f4f8;
+  --qh-muted: #9a9ab0;
+}
+
+html,
+body {
+  background: var(--qh-bg);
+  color: var(--qh-fg);
+}
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+*:focus-visible {
+  outline: 2px solid #a855f7;
+  outline-offset: 2px;
+}
+
+.qh-gradient {
+  background-image: linear-gradient(135deg, #7c3aed, #a855f7);
+}
+
+.qh-gradient-text {
+  background-image: linear-gradient(135deg, #7c3aed, #a855f7);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+kbd {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+@keyframes qh-pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+.qh-skeleton {
+  background: var(--qh-border);
+  border-radius: 6px;
+  animation: qh-pulse 1.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .qh-skeleton {
+    animation: none;
+  }
+}
